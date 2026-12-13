@@ -24,7 +24,7 @@ const initialBuildings = [
 function Recenter({ point }) {
   const map = useMap();
   useEffect(() => {
-    if (point) map.setView(point, 18);
+    if (point) map.setView(point, 19);
   }, [point, map]);
   return null;
 }
@@ -276,8 +276,8 @@ export default function App() {
                 <span className="map-label">OpenStreetMap</span>
               </div>
               <div className="map-wrap">
-                <MapContainer center={point || initialCenter} zoom={point ? 18 : 15} scrollWheelZoom>
-                  <TileLayer attribution='&copy; OpenStreetMap contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+                <MapContainer center={point || initialCenter} zoom={point ? 19 : 16} minZoom={3} maxZoom={22} zoomSnap={0.5} zoomDelta={0.5} wheelPxPerZoomLevel={60} scrollWheelZoom={true} touchZoom={true}>
+                  <TileLayer attribution='&copy; OpenStreetMap contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" maxNativeZoom={19} maxZoom={22} />
                   <Recenter point={point} />
                   {point && <Marker position={point} icon={icon} />}
                   {activeLine.length > 1 && <Polyline positions={activeLine} />}
