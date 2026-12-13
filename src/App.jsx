@@ -283,7 +283,7 @@ export default function App() {
                   {activeLine.length > 1 && <Polyline positions={activeLine} />}
                 </MapContainer>
               </div>
-              <a className="button secondary full satellite-link" href={`https://www.google.com/maps/@${(point || initialCenter)[0]},${(point || initialCenter)[1]},20z/data=!3m1!1e3`} target="_blank" rel="noreferrer">Open Google Maps Satellite</a>
+              <button type="button" className="button primary full satellite-link" onClick={() => { window.location.href = `https://www.google.com/maps/@${(point || initialCenter)[0]},${(point || initialCenter)[1]},20z/data=!3m1!1e3`; }}>Open Google Maps Satellite</button>
               <div className="map-note"><span className="map-dot"></span> Satellite opens in Google Maps outside this app. Street Map stays here; map tiles need internet.</div>
             </section>
           </div>
