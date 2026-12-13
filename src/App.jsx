@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MapContainer, TileLayer, Marker, Polyline, LayersControl, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Polyline, useMap } from "react-leaflet";
 import L from "leaflet";
 import { deleteRecord, getRecords, replaceRecords, saveRecord } from "./db.js";
 
@@ -277,14 +277,7 @@ export default function App() {
               </div>
               <div className="map-wrap">
                 <MapContainer center={point || initialCenter} zoom={point ? 19 : 16} minZoom={3} maxZoom={22} zoomSnap={0.5} zoomDelta={0.5} wheelPxPerZoomLevel={60} scrollWheelZoom={true} touchZoom={true}>
-                  <LayersControl position="topright">
-                    <LayersControl.BaseLayer checked name="Street Map">
-                      <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" maxNativeZoom={19} maxZoom={22} />
-                    </LayersControl.BaseLayer>
-                    <LayersControl.BaseLayer name="Satellite">
-                      <TileLayer attribution='&copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community' url="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" maxNativeZoom={19} maxZoom={22} />
-                    </LayersControl.BaseLayer>
-                  </LayersControl>
+                  <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" maxNativeZoom={19} maxZoom={22} />
                   <Recenter point={point} />
                   {point && <Marker position={point} icon={icon} />}
                   {activeLine.length > 1 && <Polyline positions={activeLine} />}
